@@ -409,14 +409,6 @@ def find_trade_signal_ema_adx(df,
     if min_ema_separation_atr > 0 and ema_separation < curr_atr * min_ema_separation_atr:
         return "WAIT", "NONE", 0, 0, 0, 0, "EMA_TOO_CLOSE", debug
 
-    # ATR regime filter: only trade when volatility is above its recent median
-    # This blocks the flat/choppy sessions that cause most losses
-    atr_median = atr.iloc[-50:].median() if len(atr) >= 50 else atr.median()
-    debug["atr_median"] = float(atr_median)
-    debug["atr_regime"] = "OK" if curr_atr >= atr_median * 0.9 else "LOW"
-    if curr_atr < atr_median * 0.9:
-        return "WAIT", "NONE", 0, 0, 0, 0, "LOW_VOLATILITY_REGIME", debug
-
     buy_slope_ok = min_slope_atr <= 0 or ema_slope > curr_atr * min_slope_atr
     sell_slope_ok = min_slope_atr <= 0 or ema_slope < -curr_atr * min_slope_atr
 

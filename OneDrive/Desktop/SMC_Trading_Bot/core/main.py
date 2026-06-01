@@ -43,17 +43,11 @@ import risk_management
 import strategy
 import trailing_stop
 import ml_live_filter
-try:
-    from ml_ensemble_filter import EnsembleFilter as _EnsembleFilter
-    _HAS_ENSEMBLE = True
-except ImportError:
-    _HAS_ENSEMBLE = False
 from dynamic_risk_manager import calculate_dynamic_risk_percent
 from news_shutdown import NewsShutdownEngine
 from regime_detector import detect_market_regime
 from spread_protection import SpreadSpikeProtector
 from strategy_engine import StrategyEngine
-from execution.mt5_connection import MT5Connection, DuplicateOrderGuard
 
 CONFIG               = load_config(os.path.join(PROJECT_ROOT, "config.yaml"))
 SYMBOL               = CONFIG["bot"]["symbol"]
@@ -79,11 +73,6 @@ SPREAD_PROTECTOR     = SpreadSpikeProtector(
     min_samples=CONFIG.get("spread_protection", {}).get("min_samples", 10),
 )
 NEWS_ENGINE = NewsShutdownEngine(CONFIG.get("news_shutdown", {}))
-MT5_CONN   = MT5Connection(CONFIG)
-ORDER_GUARD = DuplicateOrderGuard(
-    cooldown_seconds=int(CONFIG.get("duplicate_order_cooldown_seconds", 120)),
-    price_tolerance=float(CONFIG.get("duplicate_order_price_tolerance", 5.0)),
-)
 
 # ── Monthly tracking ──────────────────────────────────────────────────────────
 _monthly_start_balance = None
@@ -163,30 +152,13 @@ def spread_ok(tick):
     return spread <= MAX_SPREAD, spread
 
 
-# Initialise ensemble filter once at startup (lazy)
-_ensemble_filter = None
-
-def _get_ensemble():
-    global _ensemble_filter
-    if _ensemble_filter is None and _HAS_ENSEMBLE:
-        _ensemble_filter = _EnsembleFilter(CONFIG)
-    return _ensemble_filter
-
-
 def ml_allows_trade(df, direction):
     ml_config = CONFIG.get("ml_filter", {})
     if not ml_config.get("enabled", False):
         return True, None
-
-    # Use ensemble (XGBoost + LightGBM + GB tiebreaker) if available
-    ens = _get_ensemble()
-    if ens is not None:
-        return ens.approve(df, direction)
-
-    # Fall back to single XGBoost
-    model_path = os.path.join(PROJECT_ROOT, ml_config.get("model_path", "models/xgboost_trade_filter.joblib"))
-    threshold  = float(ml_config.get("threshold", 0.65))
-    params     = CONFIG.get("strategies", {}).get("ema_adx", {})
+    model_path  = os.path.join(PROJECT_ROOT, ml_config.get("model_path", "models/xgboost_trade_filter.joblib"))
+    threshold   = float(ml_config.get("threshold", 0.65))
+    params      = CONFIG.get("strategies", {}).get("ema_adx", {})
     allowed, prob = ml_live_filter.approve_trade(df, direction, model_path, threshold, params=params)
     return allowed, prob
 
@@ -248,12 +220,6 @@ def run_bot(dry_run=False):
             if consec_losses >= MAX_CONSEC_LOSSES:
                 print(f"[MAIN] {consec_losses} consecutive losses — pausing rest of day. (${pnl:.2f})")
                 time.sleep(300)
-                continue
-
-            # ── MT5 RECONNECT CHECK ──────────────────────────────────────
-            if not MT5_CONN.ensure_connected():
-                print("[MAIN] MT5 not connected — waiting for reconnect…")
-                time.sleep(30)
                 continue
 
             # ── TICK ─────────────────────────────────────────────────────
@@ -336,12 +302,6 @@ def run_bot(dry_run=False):
                     ml_probability=ml_probability,
                 )
                 lot = risk_management.calculate_lot_size(SYMBOL, sl_distance, risk_percent_override=dynamic_risk)
-
-                # ── DUPLICATE ORDER GUARD ────────────────────────────────
-                if ORDER_GUARD.is_duplicate(SYMBOL, direction, current_price):
-                    time.sleep(LOOP_SECONDS)
-                    continue
-                ORDER_GUARD.record(SYMBOL, direction, current_price)
 
                 print(f"[MAIN] {direction} Entry:{current_price:.2f} SL:{sl:.2f} TP:{tp:.2f} Lot:{lot} Risk:{dynamic_risk:.2%}")
                 success = execute.execute_trade(SYMBOL, direction, sl, tp, lot)

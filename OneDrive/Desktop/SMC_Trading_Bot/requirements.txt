@@ -1,25 +1,18 @@
-# Core ML
-xgboost>=2.0.0
-lightgbm>=4.0.0
-scikit-learn>=1.3.0
-joblib>=1.3.0
+# SMC Gold Bot — FINAL
+# Install: pip install -r requirements.txt
 
-# Hyperparameter tuning (run monthly with ml_retrain.py)
-optuna>=3.4.0
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
 
-# Data
-pandas>=2.0.0
-numpy>=1.24.0
-pyaml>=21.10.0
+# ta library is NOT REQUIRED — ta_replacement.py handles all indicators
+# (this was the root cause of ADX=0.0)
 
-# Backtesting (professional, with real costs)
-vectorbt>=0.26.0
+# For ORB and news filter:
+requests
 
-# Explainability — understand which features drive ML decisions
-shap>=0.43.0
-
-# MetaTrader5 (Windows only — not needed for dry-run)
-# MetaTrader5>=5.0.45
-
-# News feed
-requests>=2.31.0
+# Optional (backtesting/research only):
+# matplotlib
+# scipy

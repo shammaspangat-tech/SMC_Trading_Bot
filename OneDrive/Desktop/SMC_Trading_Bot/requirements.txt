@@ -1,0 +1,25 @@
+# Core ML
+xgboost>=2.0.0
+lightgbm>=4.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Hyperparameter tuning (run monthly with ml_retrain.py)
+optuna>=3.4.0
+
+# Data
+pandas>=2.0.0
+numpy>=1.24.0
+pyaml>=21.10.0
+
+# Backtesting (professional, with real costs)
+vectorbt>=0.26.0
+
+# Explainability — understand which features drive ML decisions
+shap>=0.43.0
+
+# MetaTrader5 (Windows only — not needed for dry-run)
+# MetaTrader5>=5.0.45
+
+# News feed
+requests>=2.31.0

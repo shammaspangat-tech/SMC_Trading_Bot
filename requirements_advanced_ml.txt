@@ -1,0 +1,26 @@
+# Already used by the current supervised/hybrid ML pipeline:
+scikit-learn
+xgboost
+hmmlearn
+plotly
+joblib
+pytest
+pytest-asyncio
+redis
+asyncpg
+fastapi
+uvicorn[standard]
+vectorbt
+quantstats
+lightgbm
+
+# Optional research-only packages. Install only after the supervised pipeline
+# has a strong, stable baseline and you want to experiment with deep/RL models.
+# These are intentionally not required for live trading.
+tensorflow
+torch
+stable-baselines3
+sb3-contrib
+gymnasium
+statsmodels
+prophet

@@ -1,0 +1,170 @@
+bot:
+  symbol: XAUUSD
+  strategy: ema_adx
+  candle_count: 300
+  loop_seconds: 60
+
+risk:
+  account_size: 50000.0
+  risk_percent: 0.005        # 0.5% per trade — $250 on $50k
+  daily_loss_limit_percent: 0.03   # 3% daily hard stop = $1,500
+  max_drawdown_percent: 0.06       # 6% total = $3,000 — hard stop
+  daily_profit_target_percent: 0.02  # 2% daily target = $1,000
+  daily_loss_limit: 1500.0
+  max_drawdown: 3000.0
+  daily_profit_target: 1000.0
+  max_trades_per_day: 2
+  max_spread: 0.50
+  monthly_drawdown_limit_percent: 0.06   # circuit breaker: stop month at 6% DD
+
+spread_protection:
+  spike_multiplier: 2.5
+  lookback: 30
+  cooldown_bars: 3
+  min_samples: 10
+
+news_shutdown:
+  enabled: true
+  buffer_minutes: 30
+  fail_closed: true
+
+# ── REGIME DETECTION ──────────────────────────────────────────────────────────
+# This is the fix for Week 21 (10 consecutive losses in ranging market).
+# RANGING and HIGH_VOLATILITY now block ALL trading.
+# TRANSITION uses 50% risk only. Only TRENDING gets full risk.
+regime_detection:
+  min_bars: 220
+  atr_period: 14
+  adx_period: 14
+  ema_fast: 50
+  ema_slow: 200
+  trend_adx: 20          # raised from 18 — stronger trend confirmation required
+  trend_ema_distance_atr: 0.25
+  range_adx: 16          # raised from 14 — catch more ranging markets
+  range_ema_distance_atr: 0.18
+  high_volatility_ratio: 1.8
+  trade_unknown: false
+  profiles:
+    TRENDING:
+      allow_trading: true
+      risk_multiplier: 1.0
+    TRANSITION:
+      allow_trading: true       # allowed but with reduced risk
+      risk_multiplier: 0.5      # was 0.65 — more defensive in transitions
+    RANGING:
+      allow_trading: false      # HARD BLOCK — was the cause of Week 21 wipeout
+      risk_multiplier: 0.0
+    HIGH_VOLATILITY:
+      allow_trading: false      # HARD BLOCK — unpredictable, avoid
+      risk_multiplier: 0.0
+    UNKNOWN:
+      allow_trading: false
+      risk_multiplier: 0.0
+
+regime_hmm:
+  n_states: 4
+  covariance_type: full
+  n_iter: 500
+  random_state: 42
+  min_covar: 0.00001
+  warmup_bars: 240
+  volatility_window: 48
+  trend_window: 96
+  atr_window: 14
+  threshold_quantiles:
+    - 0.30
+    - 0.70
+  min_train_bars: 2000
+  min_test_bars: 500
+  confidence_floor: 0.55
+
+regime:
+  enabled: true
+  model_path: regime_hmm_results/hmm_regime_detector.joblib
+  block_chaotic: true
+  fallback_allow_trading: false   # fail SAFE — block if regime unknown
+
+adaptive_regime:
+  strategy_by_regime:
+    TRENDING: institutional_smc
+    TRANSITION: ema_adx
+    RANGING: rsi              # not traded anyway (allow_trading: false)
+    HIGH_VOLATILITY: donchian # not traded anyway
+
+liquidity_sweep:
+  enabled: true
+  require_for_entry: true
+  lookback: 30
+  atr_period: 14
+  min_rejection_atr: 0.20
+  close_back_inside: true
+
+# ── DYNAMIC RISK ──────────────────────────────────────────────────────────────
+dynamic_risk:
+  min_risk_percent: 0.002
+  max_risk_percent: 0.005
+  defensive_drawdown_percent: 0.025   # cut risk at 2.5% DD (before hitting 3% limit)
+  defensive_drawdown_multiplier: 0.5
+  daily_profit_lock_percent: 0.015    # lock profits after 1.5% daily gain
+  profit_lock_multiplier: 0.5
+  use_ml_confidence: true
+  ml_floor_probability: 0.50
+  ml_full_probability: 0.75           # lowered from 0.80 — model not calibrated that high
+
+# ── SESSIONS ──────────────────────────────────────────────────────────────────
+# New York removed — 14% win rate in session analysis
+# Off-hours removed — only 6 trades, statistically meaningless
+sessions:
+  timezone: UTC
+  allowed:
+    - name: London
+      start_hour: 7
+      end_hour: 12
+
+# ── CONSECUTIVE LOSS CIRCUIT BREAKER ─────────────────────────────────────────
+# Stops trading after N consecutive losses. Resets at midnight.
+# This alone would have prevented the $2,500 Week 21 wipeout.
+consecutive_loss_limit: 4    # stop same day after 4 losses in a row
+
+# ── STRATEGIES ────────────────────────────────────────────────────────────────
+strategies:
+  ema_adx:
+    short_ema: 50
+    long_ema: 200
+    atr_period: 14
+    adx_period: 14
+    adx_min: 20             # was 0 — this is the core ADX fix
+    sl_atr_mult: 1.25       # tighter SL (was 1.5) — better RR
+    tp_mult: 2.0
+    atr_min: 0.5
+    min_ema_separation_atr: 0.0
+    min_slope_atr: 0.0
+
+  institutional_smc:
+    atr_period: 14
+    fvg_lookback: 40
+    min_gap_atr: 0.04
+    displacement_atr: 0.45
+    ob_displacement_atr: 0.75
+    swing_proximity_atr: 0.65
+    min_confluence: 3
+    require_liquidity_sweep: true
+    sweep_lookback: 30
+    sl_buffer_atr: 0.25
+    tp_mult: 3.0
+
+# ── ML FILTER ─────────────────────────────────────────────────────────────────
+ml_filter:
+  enabled: true
+  model_path: models/xgboost_trade_filter.joblib
+  threshold: 0.65
+  min_probability_log: true
+
+# ── TRAILING STOP ─────────────────────────────────────────────────────────────
+trailing_stop:
+  breakeven_at_r: 0.8     # move SL to breakeven at 0.8R (slightly earlier)
+  trail_at_r: 1.5
+  trail_step: 0.30
+  trail_atr_mult: 0.10
+  partial_close_at_r: 1.0   # close 50% at 1R
+  partial_close_pct: 0.5

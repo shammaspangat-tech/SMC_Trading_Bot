@@ -1,0 +1,11 @@
+{
+  "standards": "real historical OHLCV validation with spread, slippage, latency proxy, MC stress, regime segmentation",
+  "limitation": "local repository does not contain true tick-level bid/ask data for 2025-05-28 to 2026-05-28",
+  "cost_model": {
+    "spread": 0.3,
+    "slippage": 0.05,
+    "commission": 0.0,
+    "latency_bars": 1,
+    "spread_volatility_multiplier": 1.5
+  }
+}

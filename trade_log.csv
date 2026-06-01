@@ -1,0 +1,132 @@
+date,time,symbol,direction,entry_price,sl_price,tp_price,lot_size,result,profit_usd,daily_pnl,trade_count,notes
+2026-05-27,07:53:06,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,07:54:31,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,07:54:31,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,07:54:32,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,07:55:09,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,07:55:09,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,07:55:10,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:48:08,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,09:48:08,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,09:48:09,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:51:13,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,09:51:13,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,09:53:21,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:55:22,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,09:55:22,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,09:55:23,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:55:23,-,EVENT,0,0,0,0,INFO,0,0,0,Error: name 'server_dt' is not defined
+2026-05-27,09:56:23,-,EVENT,0,0,0,0,INFO,0,0,0,Error: name 'server_dt' is not defined
+2026-05-27,09:57:23,-,EVENT,0,0,0,0,INFO,0,0,0,Error: name 'server_dt' is not defined
+2026-05-27,09:57:48,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:57:48,-,EVENT,0,0,0,0,INFO,0,0,0,Error: name 'server_dt' is not defined
+2026-05-27,09:58:48,-,EVENT,0,0,0,0,INFO,0,0,0,Error: name 'server_dt' is not defined
+2026-05-27,09:58:50,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,09:58:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,09:59:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:00:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:01:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:02:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:03:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:04:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:05:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:06:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:07:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:08:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:09:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:10:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:11:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:12:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:13:50,-,EVENT,0,0,0,0,INFO,0,0,0,Error: cannot access local variable 'server_dt' where it is not associated with a value
+2026-05-27,10:14:08,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:19:19,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:19:19,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:19:20,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:21:47,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:21:47,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:21:48,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:24:04,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:24:04,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:24:05,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:26:36,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:26:36,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:26:37,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:26:37,-,EVENT,0,0,0,0,INFO,0,0,0,"Error: tzinfo argument must be None or of a tzinfo subclass, not type 'type'"
+2026-05-27,10:26:58,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:26:58,-,EVENT,0,0,0,0,INFO,0,0,0,"Error: tzinfo argument must be None or of a tzinfo subclass, not type 'type'"
+2026-05-27,10:27:58,-,EVENT,0,0,0,0,INFO,0,0,0,"Error: tzinfo argument must be None or of a tzinfo subclass, not type 'type'"
+2026-05-27,10:28:39,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:31:23,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:31:23,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:31:24,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:34:45,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:34:45,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:34:46,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:39:11,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:39:11,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:39:12,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:39:27,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,10:40:04,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,10:40:04,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-27,10:40:04,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,12:02:35,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,12:02:35,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,12:02:47,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,12:04:45,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,12:07:37,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,12:07:37,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $0.00 | Trades: 0.0 | Drawdown: $0.00
+2026-05-27,12:39:48,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,12:39:48,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,12:39:50,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,12:56:59,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,12:56:59,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,12:57:00,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,13:06:36,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,13:06:36,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,13:06:38,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,13:09:36,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,13:09:36,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,13:09:37,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,13:29:52,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,13:29:52,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,13:29:56,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,13:31:25,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,13:31:25,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,13:31:26,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,14:34:43,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,14:34:43,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,14:34:44,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,14:40:04,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,14:40:04,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,14:40:05,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,14:41:10,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,14:41:10,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 5.05000000000291 | Drawdown: $1.00
+2026-05-27,15:35:55,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,17:07:33,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-27,17:07:43,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-27,17:07:43,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $5.05 | Trades: 0.0 | Drawdown: $1.00
+2026-05-28,06:31:34,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-28,06:58:25,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-28,06:58:25,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $-496.32 | Trades: 0.0 | Drawdown: $1.00
+2026-05-28,06:58:29,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-28,07:15:29,XAUUSD,SELL,4387.25,4394.63536,4372.47929,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4387.71 Bot:4387.71 Spread:0.17 ML:None
+2026-05-28,07:40:30,XAUUSD,SELL,4388.27,4395.18393,4374.44214,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.47 Bot:4388.47 Spread:0.17 ML:None
+2026-05-28,07:41:30,XAUUSD,SELL,4388.48,4395.39929,4374.64143,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.48 Bot:4388.48 Spread:0.17 ML:None
+2026-05-28,07:42:30,XAUUSD,SELL,4386.1,4393.30321,4371.69357,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.39 Bot:4388.39 Spread:0.17 ML:None
+2026-05-28,07:43:30,XAUUSD,SELL,4387.86,4395.06321,4373.45357,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.46 Bot:4388.46 Spread:0.17 ML:None
+2026-05-28,07:48:32,XAUUSD,SELL,4386.82,4394.24214,4372.00571,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.45 Bot:4388.45 Spread:0.17 ML:None
+2026-05-28,07:49:32,XAUUSD,SELL,4387.92,4395.33214,4373.09571,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.49 Bot:4388.49 Spread:0.17 ML:None
+2026-05-28,08:28:33,XAUUSD,SELL,4388.55,4395.635,4374.35,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.96 Bot:4388.96 Spread:0.17 ML:None
+2026-05-28,08:32:34,XAUUSD,SELL,4387.36,4394.59214,4372.89571,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.94 Bot:4388.94 Spread:0.17 ML:None
+2026-05-28,08:33:34,XAUUSD,SELL,4386.59,4393.87357,4372.02286,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4388.91 Bot:4388.91 Spread:0.17 ML:None
+2026-05-28,08:45:34,XAUUSD,SELL,4388.16,4395.43607,4373.60786,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4389.22 Bot:4389.22 Spread:0.17 ML:None
+2026-05-28,08:46:34,XAUUSD,SELL,4387.5,4394.77607,4372.94786,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4389.19 Bot:4389.19 Spread:0.17 ML:None
+2026-05-28,08:47:34,XAUUSD,SELL,4388.25,4395.52607,4373.69786,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4389.22 Bot:4389.22 Spread:0.17 ML:None
+2026-05-28,08:54:34,XAUUSD,SELL,4389.03,4396.27071,4374.54857,5.0,ERROR,0.0,-496.32,2,ema_adx signal | Top:4389.32 Bot:4389.32 Spread:0.17 ML:None
+2026-05-28,09:10:48,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-28,09:10:48,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $-496.32 | Trades: 0.0 | Drawdown: $1.00
+2026-05-28,10:40:59,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-28,10:51:29,-,EVENT,0,0,0,0,INFO,0,0,0,Bot stopped by user
+2026-05-28,10:51:29,-,EVENT,0,0,0,0,INFO,0,0,0,Daily summary | PnL: $-697.99 | Trades: 0.0 | Drawdown: $2.00
+2026-05-28,10:51:31,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started
+2026-05-28,12:37:45,-,EVENT,0,0,0,0,INFO,0,0,0,Bot started

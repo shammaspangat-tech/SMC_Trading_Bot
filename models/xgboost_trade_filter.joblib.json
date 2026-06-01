@@ -1,0 +1,22 @@
+{
+  "model": "xgboost",
+  "threshold": 0.7,
+  "features": [
+    "atr",
+    "adx",
+    "ema_separation",
+    "ema_slope",
+    "distance_to_ema_short",
+    "distance_to_ema_long",
+    "candle_body_atr",
+    "range_atr",
+    "return_1",
+    "return_3",
+    "return_12",
+    "hour",
+    "weekday",
+    "direction_num"
+  ],
+  "training_rows": 4885,
+  "positive_rate": 0.3111566018423746
+}

@@ -1,0 +1,18 @@
+# SMC Gold Bot — FINAL
+# Install: pip install -r requirements.txt
+
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
+
+# ta library is NOT REQUIRED — ta_replacement.py handles all indicators
+# (this was the root cause of ADX=0.0)
+
+# For ORB and news filter:
+requests
+
+# Optional (backtesting/research only):
+# matplotlib
+# scipy
